@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша бесконечность ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fce4ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px 40px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* ---------- ШАПКА С НАВИГАЦИЕЙ ---------- */
+        .nav-header {
+            background: white;
+            border-radius: 30px;
+            padding: 16px 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(136, 14, 79, 0.12);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+        .nav-header h1 {
+            font-size: 20px;
+            color: #880e4f;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .nav-header h1 span {
+            font-weight: 300;
+            font-size: 16px;
+            display: block;
+            color: #ad1457;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .nav-links a {
+            background: #fce4ec;
+            color: #880e4f;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .nav-links a:hover {
+            background: #880e4f;
+            color: white;
+            transform: scale(1.05);
+        }
+        .nav-links a .emoji {
+            margin-right: 4px;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #ad1457;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-size: 15px;
+            border-bottom: 2px dashed #f48fb1;
+            padding-bottom: 12px;
+        }
+
+        /* ---------- ЛЕНТА ---------- */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #f06292, #880e4f, #f06292);
+            border-radius: 10px;
+        }
+
+        .event {
+            background: white;
+            border-radius: 18px 18px 18px 5px;
+            padding: 16px 20px;
+            box-shadow: 0 6px 20px rgba(136, 14, 79, 0.10);
+            position: relative;
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeUp 0.5s forwards;
+            border-left: 4px solid #f06292;
+            scroll-margin-top: 120px; /* чтобы навигация не перекрывала */
+        }
+        .event:nth-child(1) { animation-delay: 0.05s; }
+        .event:nth-child(2) { animation-delay: 0.08s; }
+        .event:nth-child(3) { animation-delay: 0.11s; }
+        .event:nth-child(4) { animation-delay: 0.14s; }
+        .event:nth-child(5) { animation-delay: 0.17s; }
+        .event:nth-child(6) { animation-delay: 0.20s; }
+        .event:nth-child(7) { animation-delay: 0.23s; }
+        .event:nth-child(8) { animation-delay: 0.26s; }
+        .event:nth-child(9) { animation-delay: 0.29s; }
+        .event:nth-child(10) { animation-delay: 0.32s; }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 20px;
+            width: 14px;
+            height: 14px;
+            background: #d81b60;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #f06292;
+        }
+
+        .event .date {
+            font-size: 13px;
+            color: #d81b60;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: #fce4ec;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-bottom: 4px;
+        }
+        .event .title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a1a2c;
+        }
+        .event .sub {
+            font-size: 14px;
+            color: #6d4c5a;
+            margin-top: 2px;
+        }
+        .event .days-counter {
+            margin-top: 8px;
+            font-size: 12px;
+            background: #f8f0f2;
+            padding: 3px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            color: #880e4f;
+            font-weight: 600;
+        }
+        .event .emoji-big {
+            font-size: 22px;
+            margin-right: 6px;
+        }
+
+        /* Важные даты — выделяем */
+        .special {
+            border-left-color: #880e4f;
+            background: #fdf2f5;
+            border-left-width: 6px;
+        }
+        .special .date {
+            background: #880e4f;
+            color: white;
+        }
+        .special::before {
+            background: #880e4f;
+            box-shadow: 0 0 0 3px #d81b60;
+        }
+
+        /* Якорь для навигации */
+        .anchor {
+            scroll-margin-top: 130px;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 30px 0;
+            color: #ad1457;
+            font-size: 16px;
+            font-weight: 300;
+        }
+        .loader span {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #ad1457;
+            font-size: 14px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .event .title { font-size: 16px; }
+            .event { padding: 14px 16px; }
+            .nav-links a { font-size: 12px; padding: 5px 12px; }
+            .nav-header h1 { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ====== ШАПКА С НАВИГАЦИЕЙ ====== -->
+    <div class="nav-header">
+        <h1>
+            📖 Наша история
+            <span>тяни вниз или выбери важный день</span>
+        </h1>
+        <div class="nav-links">
+            <a href="#anchor-11-5"><span class="emoji">💞</span>5 ноя</a>
+            <a href="#anchor-12-7"><span class="emoji">🤗</span>7 дек</a>
+            <a href="#anchor-3-4"><span class="emoji">😘</span>4 мар</a>
+            <a href="#anchor-3-17"><span class="emoji">😈</span>17 мар</a>
+            <a href="#anchor-7-8"><span class="emoji">🏆</span>8 июл</a>
+        </div>
+    </div>
+
+    <div class="subhead">♾️ каждый день я люблю тебя всё больше</div>
+
+    <!-- ====== ЛЕНТА ====== -->
+    <div class="timeline" id="timeline"></div>
+
+    <div class="loader" id="loader">
+        <span>❤️</span> загружаем дни... <span>❤️</span>
+    </div>
+
+    <div class="footer">
+        💕 С каждым днём всё сильнее 💕
+    </div>
+</div>
+
+<script>
+    // ---------- НАСТРОЙКИ ----------
+    const START = new Date(2025, 10, 5); // 5 ноября 2025
+
+    // Важные даты (месяц-день)
+    const IMPORTANT = {
+        '11-5': { title: 'Начало отношений', emoji: '💞', sub: 'С этого дня всё изменилось', anchor: 'anchor-11-5' },
+        '12-7': { title: 'Первое объятие', emoji: '🤗', sub: 'Самое тёплое чувство', anchor: 'anchor-12-7' },
+        '3-4': { title: 'Первый поцелуй', emoji: '😘', sub: 'Искры летели', anchor: 'anchor-3-4' },
+        '3-17': { title: 'Первый секрет', emoji: '😈', sub: 'Только наше', anchor: 'anchor-3-17' }
+    };
+
+    // Фразы для обычных дней
+    const PHRASES = [
+        'А я люблю тебя всё больше 💕',
+        'И с каждым днём сильнее ❤️',
+        'Ты — моё сердце 💖',
+        'Люблю тебя бесконечно ♾️',
+        'Ты — моя радость 😍',
+        'С тобой я счастлив 🌸',
+        'Ты — моя вселенная 🌌',
+        'Люблю твою улыбку 😊',
+        'Ты — моя жизнь 🌿',
+        'С тобой я дома 🏠',
+        'Ты — моя мечта 🌙',
+        'Люблю тебя сильно 🔥',
+        'Ты — моя нежность 🌺',
+        'С тобой я спокоен 🧘',
+        'Ты — моя звезда ⭐',
+        'Люблю тебя больше жизни 🌊',
+        'Ты — моя богиня 👸',
+        'С тобой я взрослею 🌱',
+        'Ты — моя сила 💪',
+        'Люблю тебя каждый миг ⏳'
+    ];
+
+    // ---------- ФУНКЦИИ ----------
+    function daysFromStart(date) {
+        const diff = date - START;
+        return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDate(date) {
+        const d = String(date.getDate()).padStart(2, '0');
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const y = date.getFullYear();
+        return `${d}.${m}.${y}`;
+    }
+
+    function getImportantKey(date) {
+        return `${date.getMonth()+1}-${date.getDate()}`;
+    }
+
+    // Добавляем один день
+    function addDay(dayOffset) {
+        const date = new Date(START);
+        date.setDate(START.getDate() + dayOffset);
+
+        const key = getImportantKey(date);
+        const isImportant = IMPORTANT.hasOwnProperty(key);
+        const dayNum = dayOffset + 1;
+
+        const event = document.createElement('div');
+        event.className = 'event' + (isImportant ? ' special' : '');
+
+        // Якорь для навигации
+        if (isImportant) {
+            event.id = IMPORTANT[key].anchor;
+        }
+        // Для 8 июля 2026 — тоже якорь
+        if (date.getFullYear() === 2026 && date.getMonth() === 6 && date.getDate() === 8) {
+            event.id = 'anchor-7-8';
+        }
+
+        let html = `<div class="date">${formatDate(date)}</div>`;
+
+        if (isImportant) {
+            const imp = IMPORTANT[key];
+            html += `
+                <div class="title">
+                    <span class="emoji-big">${imp.emoji}</span>${imp.title}
+                </div>
+                <div class="sub">${imp.sub}</div>
+            `;
+        } else {
+            const phraseIndex = (dayOffset) % PHRASES.length;
+            const emojis = ['💕', '❤️', '💖', '🥰', '😍', '💗', '💓', '💘', '✨', '🌸'];
+            const emoji = emojis[dayOffset % emojis.length];
+            html += `
+                <div class="title">
+                    <span class="emoji-big">${emoji}</span>${PHRASES[phraseIndex]}
+                </div>
+            `;
+        }
+
+        // Счётчик дней
+        const days = daysFromStart(date);
+        html += `<div class="days-counter">❤️ День ${dayNum} нашей любви</div>`;
+
+        // 8 июля 2026 — подпись
+        if (date.getFullYear() === 2026 && date.getMonth() === 6 && date.getDate() === 8) {
+            html += `<div class="sub" style="color:#880e4f; font-weight:700; margin-top:4px;">🏆 8 месяцев вместе!</div>`;
+        }
+
+        event.innerHTML = html;
+        document.getElementById('timeline').appendChild(event);
+    }
+
+    // ---------- ЗАГРУЗКА ----------
+    let currentOffset = 0;
+    const BATCH = 15;
+
+    function loadMore() {
+        for (let i = 0; i < BATCH; i++) {
+            addDay(currentOffset);
+            currentOffset++;
+        }
+    }
+
+    // Первая загрузка — до 8 июля + немного вперёд
+    for (let i = 0; i <= 260; i++) {
+        addDay(i);
+    }
+    currentOffset = 261;
+
+    // Бесконечная подгрузка
+    window.addEventListener('scroll', function() {
+        const scrollHeight = document.documentElement.scrollHeight;
+        const scrollTop = document.documentElement.scrollTop;
+        const clientHeight = document.documentElement.clientHeight;
+
+        if (scrollTop + clientHeight >= scrollHeight - 300) {
+            const loader = document.getElementById('loader');
+            loader.style.display = 'block';
+            setTimeout(() => {
+                loadMore();
+                loader.style.display = 'none';
+            }, 300);
+        }
+    });
+
+    // ---------- ПЛАВНЫЙ СКРОЛЛ ПО КЛИКУ ----------
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Скрываем загрузчик
+    setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+    }, 500);
+</script>
+</body>
+  </html>
